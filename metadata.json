@@ -1,0 +1,6 @@
+{
+  "name": "Tradewell",
+  "description": "Sunlit studio guild platform for booking vetted local plumbers, electricians, and painters alongside architectural fixtures and craft materials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

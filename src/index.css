@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Yrsa", Georgia, serif;
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+
+  --color-tw-primary: var(--tw-primary);
+  --color-tw-on-primary: var(--tw-on-primary);
+  --color-tw-primary-container: var(--tw-primary-container);
+  --color-tw-on-primary-container: var(--tw-on-primary-container);
+
+  --color-tw-secondary: var(--tw-secondary);
+  --color-tw-on-secondary: var(--tw-on-secondary);
+  --color-tw-secondary-container: var(--tw-secondary-container);
+  --color-tw-on-secondary-container: var(--tw-on-secondary-container);
+
+  --color-tw-tertiary: var(--tw-tertiary);
+  --color-tw-on-tertiary: var(--tw-on-tertiary);
+
+  --color-tw-success: var(--tw-success);
+  --color-tw-warning: var(--tw-warning);
+  --color-tw-error: var(--tw-error);
+  --color-tw-on-error: var(--tw-on-error);
+  --color-tw-error-container: var(--tw-error-container);
+  --color-tw-on-error-container: var(--tw-on-error-container);
+
+  --color-tw-bg: var(--tw-background);
+  --color-tw-surface: var(--tw-surface);
+  --color-tw-surface-lowest: var(--tw-surface-container-lowest);
+  --color-tw-surface-low: var(--tw-surface-container-low);
+  --color-tw-surface-container: var(--tw-surface-container);
+  --color-tw-surface-high: var(--tw-surface-container-high);
+  --color-tw-surface-highest: var(--tw-surface-container-highest);
+  --color-tw-surface-variant: var(--tw-surface-variant);
+
+  --color-tw-on-surface: var(--tw-on-surface);
+  --color-tw-on-surface-variant: var(--tw-on-surface-variant);
+  --color-tw-outline: var(--tw-outline);
+  --color-tw-outline-variant: var(--tw-outline-variant);
+  --color-tw-inverse-surface: var(--tw-inverse-surface);
+  --color-tw-inverse-on-surface: var(--tw-inverse-on-surface);
+}
+
+:root {
+  --tw-success: #235D3A;
+  --tw-warning: #9A5B00;
+  --tw-primary: #274215;
+  --tw-on-primary: #FFFFFF;
+  --tw-primary-container: #3D5A2A;
+  --tw-on-primary-container: #AED094;
+  --tw-secondary: #A04100;
+  --tw-on-secondary: #FFFFFF;
+  --tw-secondary-container: #FF8340;
+  --tw-on-secondary-container: #682800;
+  --tw-tertiary: #5B2A49;
+  --tw-on-tertiary: #FFFFFF;
+  --tw-error: #BA1A1A;
+  --tw-on-error: #FFFFFF;
+  --tw-error-container: #FFDAD6;
+  --tw-on-error-container: #93000A;
+  --tw-background: #FAFAF2;
+  --tw-surface: #FAFAF2;
+  --tw-surface-container-lowest: #FFFFFF;
+  --tw-surface-container-low: #F4F4ED;
+  --tw-surface-container: #EEEEE7;
+  --tw-surface-container-high: #E9E9E1;
+  --tw-surface-container-highest: #E3E3DC;
+  --tw-surface-variant: #E0E4D6;
+  --tw-on-surface: #1A1C18;
+  --tw-on-surface-variant: #43483E;
+  --tw-outline: #74796D;
+  --tw-outline-variant: #C4C8BB;
+  --tw-inverse-surface: #2F312C;
+  --tw-inverse-on-surface: #F1F1EA;
+}
+
+.dark {
+  --tw-success: #6CD093;
+  --tw-warning: #F2B55A;
+  --tw-primary: #AED195;
+  --tw-on-primary: #1C370B;
+  --tw-primary-container: #3D5A2A;
+  --tw-on-primary-container: #AED094;
+  --tw-secondary: #FFB693;
+  --tw-on-secondary: #562000;
+  --tw-secondary-container: #AF4800;
+  --tw-on-secondary-container: #FFE2D6;
+  --tw-tertiary: #F6B3D8;
+  --tw-on-tertiary: #4E203E;
+  --tw-error: #FFB4AB;
+  --tw-on-error: #690005;
+  --tw-error-container: #93000A;
+  --tw-on-error-container: #FFDAD6;
+  --tw-background: #121410;
+  --tw-surface: #121410;
+  --tw-surface-container-lowest: #0D0F0B;
+  --tw-surface-container-low: #1A1C18;
+  --tw-surface-container: #1E201C;
+  --tw-surface-container-high: #292B26;
+  --tw-surface-container-highest: #343531;
+  --tw-surface-variant: #43483E;
+  --tw-on-surface: #E3E3DC;
+  --tw-on-surface-variant: #C4C8BB;
+  --tw-outline: #8E9286;
+  --tw-outline-variant: #43483E;
+  --tw-inverse-surface: #E3E3DC;
+  --tw-inverse-on-surface: #2F312C;
+}
+
+@layer base {
+  html {
+    background-color: var(--tw-background);
+    color: var(--tw-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--tw-background);
+    color: var(--tw-on-surface);
+    margin: 0;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, .font-display-serif {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tw-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
